@@ -23,6 +23,7 @@
     --cat-ai: #22d3ee;
     --cat-shopping: #f59e0b;
     --cat-life: #4ade80;
+    --cat-streaming: #f87171;
     --cat-etc: #f472b6;
   }
 
@@ -539,12 +540,14 @@
   .cat-ai { background: rgba(34,211,238,0.15); color: var(--cat-ai); }
   .cat-shopping { background: rgba(245,158,11,0.15); color: var(--cat-shopping); }
   .cat-life { background: rgba(74,222,128,0.15); color: var(--cat-life); }
+  .cat-streaming { background: rgba(248,113,113,0.15); color: var(--cat-streaming); }
   .cat-etc { background: rgba(244,114,182,0.15); color: var(--cat-etc); }
 
   .icon-program { background: rgba(124,106,245,0.15); }
   .icon-ai { background: rgba(34,211,238,0.15); }
   .icon-shopping { background: rgba(245,158,11,0.15); }
   .icon-life { background: rgba(74,222,128,0.15); }
+  .icon-streaming { background: rgba(248,113,113,0.15); }
   .icon-etc { background: rgba(244,114,182,0.15); }
 
   /* Scrollbar */
@@ -617,6 +620,9 @@
     <button class="filter-tab" onclick="setFilter('life')" id="tab-life">
       <span class="dot" style="background:var(--cat-life)"></span> 생활
     </button>
+    <button class="filter-tab" onclick="setFilter('streaming')" id="tab-streaming">
+      <span class="dot" style="background:var(--cat-streaming)"></span> 영상 스트리밍
+    </button>
     <button class="filter-tab" onclick="setFilter('etc')" id="tab-etc">
       <span class="dot" style="background:var(--cat-etc)"></span> 기타
     </button>
@@ -652,6 +658,7 @@
           <option value="ai">AI Provider</option>
           <option value="shopping">쇼핑</option>
           <option value="life">생활</option>
+          <option value="streaming">영상 스트리밍</option>
           <option value="etc">기타</option>
         </select>
       </div>
@@ -710,6 +717,7 @@
     ai: 'AI Provider',
     shopping: '쇼핑',
     life: '생활',
+    streaming: '영상 스트리밍',
     etc: '기타'
   };
 
@@ -718,6 +726,7 @@
     ai: '🤖',
     shopping: '🛍️',
     life: '🏠',
+    streaming: '🎬',
     etc: '📦'
   };
 
@@ -729,12 +738,22 @@
 
   // Default sample data
   let subscriptions = JSON.parse(localStorage.getItem('subs_data') || 'null') || [
-    { id: 1, name: 'Claude Pro', category: 'ai', icon: '🤖', price: 27000, cycle: 'monthly', day: 15, memo: 'Anthropic', status: 'active' },
-    { id: 2, name: 'ChatGPT Plus', category: 'ai', icon: '💬', price: 27000, cycle: 'monthly', day: 20, memo: 'OpenAI', status: 'active' },
-    { id: 3, name: 'Netflix', category: 'program', icon: '🎬', price: 17000, cycle: 'monthly', day: 5, memo: '스탠다드 플랜', status: 'active' },
-    { id: 4, name: 'Spotify', category: 'program', icon: '🎵', price: 130800, cycle: 'yearly', day: 10, month: 8, memo: '연간 플랜', status: 'review' },
-    { id: 5, name: 'Coupang Rocket', category: 'shopping', icon: '📦', price: 7890, cycle: 'monthly', day: 3, memo: '로켓와우', status: 'active' },
-    { id: 6, name: '전기세', category: 'life', icon: '⚡', price: 55000, cycle: 'monthly', day: 25, memo: '자동이체', status: 'active' },
+    { id: 1,  name: 'Claude Pro',         category: 'ai',       icon: '🤖', price: 27000,  cycle: 'monthly', day: 15,              memo: 'Anthropic',            status: 'active' },
+    { id: 2,  name: 'ChatGPT Plus',       category: 'ai',       icon: '💬', price: 27000,  cycle: 'monthly', day: 20,              memo: 'OpenAI',               status: 'active' },
+    { id: 3,  name: 'Netflix',            category: 'streaming', icon: '🎬', price: 17000,  cycle: 'monthly', day: 5,               memo: '스탠다드 플랜',         status: 'active' },
+    { id: 4,  name: 'Spotify',            category: 'program',  icon: '🎵', price: 130800, cycle: 'yearly',  day: 10, month: 8,    memo: '연간 플랜',             status: 'review' },
+    { id: 5,  name: '쿠팡 로켓와우',      category: 'shopping', icon: '📦', price: 7890,   cycle: 'monthly', day: 1,               memo: '로켓배송 무료',         status: 'active' },
+    { id: 6,  name: '전기세',             category: 'life',     icon: '⚡', price: 55000,  cycle: 'monthly', day: 25,              memo: '자동이체',              status: 'active' },
+    { id: 7,  name: '네이버 플러스',      category: 'shopping', icon: '🟢', price: 4900,   cycle: 'monthly', day: 1,               memo: '네이버 멤버십',         status: 'active' },
+    { id: 8,  name: 'Disney+',            category: 'streaming', icon: '🏰', price: 9900,   cycle: 'monthly', day: 1,               memo: '스탠다드',              status: 'active' },
+    { id: 9,  name: '배달의민족',         category: 'life',     icon: '🛵', price: 4900,   cycle: 'monthly', day: 1,               memo: '배민클럽',              status: 'active' },
+    { id: 10, name: 'Google One Pro',     category: 'program',  icon: '☁️', price: 4300,   cycle: 'monthly', day: 1,               memo: '2TB 스토리지',          status: 'active' },
+    { id: 11, name: 'Wavve',              category: 'streaming', icon: '🌊', price: 10900,  cycle: 'monthly', day: 1,               memo: '베이직',                status: 'active' },
+    { id: 12, name: 'Tving',              category: 'streaming', icon: '📺', price: 10900,  cycle: 'monthly', day: 1,               memo: '베이직',                status: 'active' },
+    { id: 13, name: 'MS Office Personal', category: 'program',  icon: '💼', price: 89000,  cycle: 'yearly',  day: 1,  month: 1,   memo: 'Word·Excel·PowerPoint', status: 'active' },
+    { id: 14, name: '코인세탁 쿠폰',      category: 'life',     icon: '🧺', price: 30000,  cycle: 'monthly', day: 1,               memo: '월정액 쿠폰',           status: 'active' },
+    { id: 15, name: '주유 쿠폰',          category: 'life',     icon: '⛽', price: 50000,  cycle: 'monthly', day: 1,               memo: '월정액 주유권',         status: 'active' },
+    { id: 16, name: 'YouTube Premium',    category: 'streaming', icon: '▶️', price: 14900,  cycle: 'monthly', day: 1,               memo: '광고 없음 + 뮤직',      status: 'active' },
   ];
 
   let currentFilter = 'all';
